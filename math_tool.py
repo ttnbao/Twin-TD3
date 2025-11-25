@@ -117,11 +117,13 @@ def convert_list_to_complex_diag(list_real, diag_row_num):
     """
     list_real is a M dim list, convert it to M X M complex diag matrix
     diag_row_num is the M
+    list_real values are in [-1, 1], mapped to phase shift in [0, 2*pi]
     """
     M = diag_row_num
-    diag_matrix_complex = np.mat(np.zeros((M, M), dtype=complex), dtype=complex) 
+    diag_matrix_complex = np.mat(np.zeros((M, M), dtype=complex), dtype=complex)
     for i in range(M):
-        diag_matrix_complex[i, i] = cmath.exp(1j * list_real[i] * math.pi)
+        # Map [-1, 1] to [0, 2*pi] for RIS phase shift
+        diag_matrix_complex[i, i] = cmath.exp(1j * (list_real[i] + 1) * math.pi)
     return diag_matrix_complex
 
 def map_to(x, x_range:tuple, y_range:tuple):
